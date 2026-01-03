@@ -1,0 +1,241 @@
+.header {
+  background-color: var(--background-white);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-height);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 20px;
+}
+
+/* Logo */
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--dark-navy);
+  flex-shrink: 0;
+}
+
+.header__logo-icon {
+  width: 24px;
+  height: 24px;
+  background-color: var(--primary-orange);
+  border-radius: var(--radius-sm);
+  position: relative;
+}
+
+.header__logo-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: var(--background-white);
+  border-radius: 2px;
+}
+
+/* Navigation */
+.header__nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__nav-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: color 0.2s ease;
+  padding: 8px 0;
+}
+
+.header__nav-link:hover {
+  color: var(--primary-orange);
+}
+
+/* Actions */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text-dark);
+  transition: color 0.2s ease;
+}
+
+.header__action-btn:hover {
+  color: var(--primary-orange);
+}
+
+/* Search */
+.header__search {
+  display: flex;
+  align-items: center;
+}
+
+.header__search-input-wrapper {
+  overflow: hidden;
+  width: 0;
+  transition: width 0.3s ease;
+}
+
+.header__search--open .header__search-input-wrapper {
+  width: 200px;
+}
+
+.header__search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.header__search-input:focus {
+  border-color: var(--primary-orange);
+}
+
+/* Cart */
+.header__cart-btn {
+  position: relative;
+}
+
+.header__cart-count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  background-color: var(--primary-orange);
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Mobile Menu Toggle */
+.header__mobile-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  background-color: var(--text-dark);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger--active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger--active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger--active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header__mobile-toggle {
+    display: flex;
+  }
+
+  .header__nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background-color: var(--background-white);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .header__nav--open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .header__nav-list {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .header__nav-link {
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+
+  .header__search-input-wrapper {
+    display: none;
+  }
+
+  .header__search--open .header__search-input-wrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__logo-text {
+    font-size: 1rem;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  .header__action-btn {
+    width: 36px;
+    height: 36px;
+  }
+}

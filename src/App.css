@@ -1,0 +1,132 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 40px 0;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dark-navy);
+  margin-bottom: 8px;
+}
+
+.page-header__description {
+  font-size: 1rem;
+  color: var(--text-gray);
+}
+
+/* Content Layout */
+.content {
+  display: flex;
+  gap: 40px;
+}
+
+/* Mobile Filter Toggle */
+.mobile-filter-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background-color: var(--background-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease;
+}
+
+.mobile-filter-toggle:hover {
+  border-color: var(--primary-orange);
+}
+
+/* Error Message */
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.error-message h2 {
+  font-size: 1.5rem;
+  color: var(--dark-navy);
+  margin-bottom: 12px;
+}
+
+.error-message p {
+  color: var(--text-gray);
+  margin-bottom: 24px;
+}
+
+.error-message button {
+  padding: 12px 24px;
+  background-color: var(--primary-orange);
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease;
+}
+
+.error-message button:hover {
+  background-color: var(--primary-orange-hover);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
+
+  .content {
+    gap: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 24px 0;
+  }
+
+  .page-header {
+    margin-bottom: 24px;
+  }
+
+  .page-header__title {
+    font-size: 1.5rem;
+  }
+
+  .page-header__description {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 20px 0;
+  }
+
+  .page-header__title {
+    font-size: 1.375rem;
+  }
+
+  .mobile-filter-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+}
