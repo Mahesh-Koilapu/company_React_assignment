@@ -1,225 +1,104 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+
+import React, { useState, createContext } from "react";
+import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header/Header";
-import Filters from "./components/Filters/Filters";
-import ProductGrid from "./components/ProductGrid/ProductGrid";
 import Footer from "./components/Footer/Footer";
+import Home from "./pages/Home";
+import Account from "./pages/Account";
+import ContactUs from "./pages/ContactUs";
 import "./App.css";
 
-const API_URL = "https://fakestoreapi.com/products";
-const PRODUCTS_PER_PAGE = 6;
+export const CartContext = createContext();
 
 function App() {
-  // State management
-  const [allProducts, setAllProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [displayCount, setDisplayCount] = useState(PRODUCTS_PER_PAGE);
+  const [cart, setCart] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
 
-  // Filter states
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [priceRange, setPriceRange] = useState({
-    min: 0,
-    max: 450,
-    current: 450,
-  });
-  const [sortBy, setSortBy] = useState("featured");
-  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
-
-  // Fetch products from API
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        setIsLoading(true);
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch products");
-        }
-
-        const data = await response.json();
-        setAllProducts(data);
-
-        // Calculate max price for price range filter
-        const maxPrice = Math.ceil(Math.max(...data.map((p) => p.price)));
-        setPriceRange((prev) => ({
-          ...prev,
-          max: maxPrice,
-          current: maxPrice,
-        }));
-      } catch (err) {
-        setError(err.message);
-        console.error("Error fetching products:", err);
-      } finally {
-        setIsLoading(false);
+  const addToCart = (product) => {
+    setCart((prevCart) => {
+      const exists = prevCart.find((item) => item.id === product.id);
+      if (exists) {
+        return prevCart.map((item) =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        );
       }
-    };
+      return [...prevCart, { ...product, quantity: 1 }];
+    });
+  };
 
-    fetchProducts();
-  }, []);
+  const removeFromCart = (productId) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
+  };
 
-  // Filter and sort products
-  const filteredProducts = useMemo(() => {
-    let result = [...allProducts];
-
-    // Filter by category
-    if (selectedCategory !== "all") {
-      result = result.filter(
-        (product) => product.category === selectedCategory
-      );
-    }
-
-    // Filter by price range
-    result = result.filter((product) => product.price <= priceRange.current);
-
-    // Sort products
-    switch (sortBy) {
-      case "price-low":
-        result.sort((a, b) => a.price - b.price);
-        break;
-      case "price-high":
-        result.sort((a, b) => b.price - a.price);
-        break;
-      case "rating":
-        result.sort((a, b) => b.rating.rate - a.rating.rate);
-        break;
-      case "name":
-        result.sort((a, b) => a.title.localeCompare(b.title));
-        break;
-      default:
-        // Featured - keep original order
-        break;
-    }
-
-    return result;
-  }, [allProducts, selectedCategory, priceRange.current, sortBy]);
-
-  // Paginated products for display
-  const displayedProducts = useMemo(() => {
-    return filteredProducts.slice(0, displayCount);
-  }, [filteredProducts, displayCount]);
-
-  // Check if there are more products to load
-  const hasMore = displayCount < filteredProducts.length;
-
-  // Event handlers
-  const handleCategoryChange = useCallback((category) => {
-    setSelectedCategory(category);
-    setDisplayCount(PRODUCTS_PER_PAGE);
-  }, []);
-
-  const handlePriceChange = useCallback((price) => {
-    setPriceRange((prev) => ({ ...prev, current: price }));
-    setDisplayCount(PRODUCTS_PER_PAGE);
-  }, []);
-
-  const handleSortChange = useCallback((sort) => {
-    setSortBy(sort);
-  }, []);
-
-  const handleLoadMore = useCallback(() => {
-    setDisplayCount((prev) => prev + PRODUCTS_PER_PAGE);
-  }, []);
-
-  const toggleMobileFilters = useCallback(() => {
-    setIsMobileFiltersOpen((prev) => !prev);
-  }, []);
-
-  const closeMobileFilters = useCallback(() => {
-    setIsMobileFiltersOpen(false);
-  }, []);
-
-  // Get unique categories from products
-  const categories = useMemo(() => {
-    return [...new Set(allProducts.map((p) => p.category))];
-  }, [allProducts]);
-
-  if (error) {
-    return (
-      <div className="app">
-        <Header />
-        <main className="main container">
-          <div className="error-message">
-            <h2>Oops! Something went wrong</h2>
-            <p>{error}</p>
-            <button onClick={() => window.location.reload()}>Try Again</button>
-          </div>
-        </main>
-        <Footer />
-      </div>
+  const changeQuantity = (productId, amount) => {
+    setCart((prevCart) =>
+      prevCart.map((item) =>
+        item.id === productId
+          ? { ...item, quantity: Math.max(1, item.quantity + amount) }
+          : item
+      )
     );
-  }
+  };
 
   return (
-    <div className="app">
-      <Header />
-
-      <main className="main" id="main-content">
-        <div className="main__container container">
-          {/* Page Header */}
-          <div className="page-header">
-            <h1 className="page-header__title">Discover Our Products</h1>
-            <p className="page-header__description">
-              Browse our latest collection of premium goods designed for the
-              modern lifestyle.
-            </p>
-          </div>
-
-          {/* Mobile Filter Toggle */}
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, changeQuantity }}>
+      <div className="app">
+          <Header />
+          
           <button
-            className="mobile-filter-toggle"
-            onClick={toggleMobileFilters}
-            aria-label="Open filters"
+            style={{ position: 'fixed', top: 20, right: 20, zIndex: 1000 }}
+            onClick={() => setCartOpen(true)}
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="4" y1="21" x2="4" y2="14"></line>
-              <line x1="4" y1="10" x2="4" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12" y2="3"></line>
-              <line x1="20" y1="21" x2="20" y2="16"></line>
-              <line x1="20" y1="12" x2="20" y2="3"></line>
-              <line x1="1" y1="14" x2="7" y2="14"></line>
-              <line x1="9" y1="8" x2="15" y2="8"></line>
-              <line x1="17" y1="16" x2="23" y2="16"></line>
-            </svg>
-            Filters
+            🛒 Cart ({cart.reduce((sum, item) => sum + item.quantity, 0)})
           </button>
 
-          {/* Content Area */}
-          <div className="content">
-            <Filters
-              categories={categories}
-              selectedCategory={selectedCategory}
-              onCategoryChange={handleCategoryChange}
-              priceRange={priceRange}
-              onPriceChange={handlePriceChange}
-              sortBy={sortBy}
-              onSortChange={handleSortChange}
-              isMobileFiltersOpen={isMobileFiltersOpen}
-              onCloseMobileFilters={closeMobileFilters}
-            />
+          {cartOpen && (
+            <div style={{
+              position: 'fixed', top: 0, right: 0, width: 350, height: '100%', background: '#fff', boxShadow: '-2px 0 8px rgba(0,0,0,0.15)', zIndex: 2000, padding: 24, overflowY: 'auto'
+            }}>
+              <h2>Your Cart</h2>
+              <button style={{ position: 'absolute', top: 10, right: 10 }} onClick={() => setCartOpen(false)}>Close</button>
+              {cart.length === 0 ? (
+                <p>Your cart is empty.</p>
+              ) : (
+                <ul style={{ listStyle: 'none', padding: 0 }}>
+                  {cart.map(item => (
+                    <li key={item.id} style={{ marginBottom: 16, borderBottom: '1px solid #eee', paddingBottom: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                        <img src={item.image} alt={item.title} style={{ width: 50, height: 50, objectFit: 'contain', marginRight: 12 }} />
+                        <div style={{ flex: 1 }}>
+                          <div>{item.title}</div>
+                          <div>${item.price.toFixed(2)}</div>
+                          <div>
+                            <button onClick={() => changeQuantity(item.id, -1)}>-</button>
+                            <span style={{ margin: '0 8px' }}>{item.quantity}</span>
+                            <button onClick={() => changeQuantity(item.id, 1)}>+</button>
+                          </div>
+                          <button onClick={() => removeFromCart(item.id)} style={{ color: 'red', marginTop: 4 }}>Remove</button>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {cart.length > 0 && (
+                <div style={{ marginTop: 24, fontWeight: 'bold' }}>
+                  Total: ${cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)}
+                </div>
+              )}
+            </div>
+          )}
 
-            <ProductGrid
-              products={displayedProducts}
-              onLoadMore={handleLoadMore}
-              hasMore={hasMore}
-              isLoading={isLoading}
-            />
-          </div>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Home />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/contact" element={<ContactUs />} />
+          </Routes>
+
+          <Footer />
         </div>
-      </main>
-
-      <Footer />
-    </div>
+    </CartContext.Provider>
   );
 }
 

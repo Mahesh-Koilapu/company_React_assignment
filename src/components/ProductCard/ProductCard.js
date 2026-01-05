@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useContext } from "react";
 import "./ProductCard.css";
+import { CartContext } from "../../App";
 
 const ProductCard = ({ product, index }) => {
   const { title, price, description, image, rating, category } = product;
@@ -87,6 +88,8 @@ const ProductCard = ({ product, index }) => {
   // Generate SEO-friendly image alt text
   const imageAlt = `${title} - ${category} product image`;
 
+  const { addToCart } = useContext(CartContext);
+
   return (
     <article
       className="product-card"
@@ -125,7 +128,7 @@ const ProductCard = ({ product, index }) => {
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
           </button>
-          <button className="product-card__action-btn" aria-label="Add to cart">
+          <button className="product-card__action-btn" aria-label="Add to cart" onClick={() => addToCart(product)}>
             <svg
               width="18"
               height="18"

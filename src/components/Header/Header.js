@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Header.css";
 
 const Header = () => {
@@ -17,10 +18,10 @@ const Header = () => {
     <header className="header" role="banner">
       <div className="header__container container">
         {/* Logo */}
-        <a href="/" className="header__logo" aria-label="Lumina Store Home">
+        <Link to="/" className="header__logo" aria-label="Lumina Store Home">
           <span className="header__logo-icon" aria-hidden="true"></span>
           <span className="header__logo-text">Lumina Store</span>
-        </a>
+        </Link>
 
         {/* Mobile Menu Button */}
         <button
@@ -50,19 +51,19 @@ const Header = () => {
         >
           <ul className="header__nav-list">
             <li className="header__nav-item">
-              <a href="/shop" className="header__nav-link">
+              <Link to="/shop" className="header__nav-link">
                 Shop
-              </a>
+              </Link>
             </li>
             <li className="header__nav-item">
-              <a href="/account" className="header__nav-link">
+              <Link to="/account" className="header__nav-link">
                 Account
-              </a>
+              </Link>
             </li>
             <li className="header__nav-item">
-              <a href="/contact" className="header__nav-link">
+              <Link to="/contact" className="header__nav-link">
                 Contact Us
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

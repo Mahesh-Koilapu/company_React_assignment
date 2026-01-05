@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 const Footer = () => {
@@ -51,10 +52,10 @@ const Footer = () => {
         <div className="footer__main">
           {/* Brand Section */}
           <div className="footer__brand">
-            <a href="/" className="footer__logo" aria-label="Lumina Store Home">
+            <Link to="/" className="footer__logo" aria-label="Lumina Store Home">
               <span className="footer__logo-icon" aria-hidden="true"></span>
               <span className="footer__logo-text">Lumina Store</span>
-            </a>
+            </Link>
             <p className="footer__description">
               Your one-stop destination for premium modern goods. We source the
               finest materials to bring you quality products.
@@ -67,9 +68,9 @@ const Footer = () => {
             <ul className="footer__nav-list">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="footer__nav-link">
+                  <Link to={link.href} className="footer__nav-link">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -81,9 +82,9 @@ const Footer = () => {
             <ul className="footer__nav-list">
               {supportLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="footer__nav-link">
+                  <Link to={link.href} className="footer__nav-link">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -125,19 +126,19 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © {currentYear} <a href="/">Lumina Store</a> Inc. All rights
+            © {currentYear} <Link to="/">Lumina Store</Link> Inc. All rights
             reserved.
           </p>
           <div className="footer__bottom-links">
-            <a href="/privacy" className="footer__bottom-link">
+            <Link to="/privacy" className="footer__bottom-link">
               Privacy
-            </a>
-            <a href="/terms" className="footer__bottom-link">
+            </Link>
+            <Link to="/terms" className="footer__bottom-link">
               Terms
-            </a>
-            <a href="/sitemap" className="footer__bottom-link">
+            </Link>
+            <Link to="/sitemap" className="footer__bottom-link">
               Sitemap
-            </a>
+            </Link>
           </div>
         </div>
       </div>
